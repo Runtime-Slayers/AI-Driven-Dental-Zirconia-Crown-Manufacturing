@@ -1,3 +1,4 @@
+import os
 import random
 import time
 
@@ -56,7 +57,7 @@ if __name__ == "__main__":
     agent = RLToolpathAgent()
     optimized_path = agent.generate_optimized_toolpath()
     
-    out_file = "/Users/saranboddu/Desktop/Amrita/Year_3/maths/Project/Stage5_3D_Printing/rl_optimized_toolpath.gcode"
+    out_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), "rl_optimized_toolpath.gcode")
     with open(out_file, "w") as f:
         f.write(optimized_path)
     print(f"Saved RL optimized toolpath to {out_file}")

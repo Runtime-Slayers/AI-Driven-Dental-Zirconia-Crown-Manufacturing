@@ -60,7 +60,8 @@ def generate_dataset(num_patients=200):
     z_max = np.max(nodes[:, 2])
     load_nodes = np.where(nodes[:, 2] == z_max)[0]
     
-    output_dir = "/Users/saranboddu/Desktop/Amrita/Year_3/maths/Project/Stage2_Transformer/fem_dataset"
+    stage_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+    output_dir = os.path.join(stage_dir, "fem_dataset")
     os.makedirs(output_dir, exist_ok=True)
     
     print(f"Generating FEM training dataset for {num_patients} patients...")

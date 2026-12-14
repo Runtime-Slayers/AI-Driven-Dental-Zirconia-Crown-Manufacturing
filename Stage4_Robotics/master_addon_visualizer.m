@@ -8,7 +8,10 @@ function master_addon_visualizer()
     fprintf('====================================================================\n');
     
     data_dir = fileparts(mfilename('fullpath'));
-    stage3_report_path = fullfile(data_dir, '..', 'Stage3_DecisionNetwork', 'Extra', 'optimization_report.json');
+    stage3_report_path = fullfile(data_dir, '..', 'Stage3_DecisionNetwork', 'Outputs', 'optimization_report.json');
+    if ~exist(stage3_report_path, 'file')
+        stage3_report_path = fullfile(data_dir, '..', 'Stage3_DecisionNetwork', 'Extra', 'optimization_report.json');
+    end
     
     % HASH-VERIFIED / LOUD FAILURE CONTRACT
     if ~exist(stage3_report_path, 'file')

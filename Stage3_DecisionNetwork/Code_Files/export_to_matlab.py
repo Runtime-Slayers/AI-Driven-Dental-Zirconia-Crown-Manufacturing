@@ -4,9 +4,14 @@ import numpy as np
 import h5py
 
 def export_data():
-    report_path = "/Users/saranboddu/Desktop/Amrita/Year_3/maths/Project/Stage3_DecisionNetwork/Extra/optimization_report.json"
-    patient_dir = "/Users/saranboddu/Desktop/Amrita/Year_3/maths/Project/Stage2_Transformer/fem_dataset"
-    out_dir = "/Users/saranboddu/Desktop/Amrita/Year_3/maths/Project/Stage4_Robotics"
+    repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+    stage3_dir = os.path.join(repo_root, "Stage3_DecisionNetwork")
+    report_path = os.path.join(stage3_dir, "Outputs", "optimization_report.json")
+    if not os.path.exists(report_path):
+        report_path = os.path.join(stage3_dir, "Extra", "optimization_report.json")
+    patient_dir = os.path.join(repo_root, "Stage2_Transformer", "fem_dataset")
+    out_dir = os.path.join(repo_root, "Stage4_Robotics")
+    os.makedirs(out_dir, exist_ok=True)
     
     if not os.path.exists(report_path):
         print(f"Error: Report not found at {report_path}")

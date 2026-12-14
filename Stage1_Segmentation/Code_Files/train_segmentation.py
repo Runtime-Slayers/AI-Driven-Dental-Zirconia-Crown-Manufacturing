@@ -136,19 +136,20 @@ def mc_dropout_inference(model_path, sample_npz_path, num_samples=50):
     return mean_pred, var_pred
 
 if __name__ == "__main__":
-    preprocessed_dir = "/Users/saranboddu/Desktop/Amrita/Year_3/maths/Project/Stage1_Segmentation/preprocessed"
-    model_save_path = "/Users/saranboddu/Desktop/Amrita/Year_3/maths/Project/Stage1_Segmentation/best_unet.pth"
-    
+    stage_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+    preprocessed_dir = os.path.join(stage_dir, "preprocessed")
+    model_save_path = os.path.join(stage_dir, "best_unet.pth")
+
     # Run short training for baseline validation
     train_model(preprocessed_dir, model_save_path, epochs=3, batch_size=4)
-    
+
     # Test MC Dropout on the first sample
     first_file = sorted(glob.glob(os.path.join(preprocessed_dir, "*.npz")))[0]
     mean, var = mc_dropout_inference(model_save_path, first_file, num_samples=10)
-    
+
     # Save the output maps
     np.savez_compressed(
-        "/Users/saranboddu/Desktop/Amrita/Year_3/maths/Project/Stage1_Segmentation/mc_uncertainty_sample.npz",
+        os.path.join(stage_dir, "mc_uncertainty_sample.npz"),
         mean=mean,
         variance=var
     )

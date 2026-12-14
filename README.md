@@ -445,9 +445,12 @@ source venv/bin/activate        # macOS / Linux
 # venv\Scripts\activate         # Windows
 
 # 3. Install Python dependencies
-pip install torch numpy scipy h5py matplotlib
+pip install -r requirements.txt
 
-# 4. (Optional) For Kaggle kernel deployment
+# 4. (Optional) Configure external CBCT / Force-Torque dataset root
+export DENTAL_ROBOTICS_DATA=/path/to/Dental_Robotics_Datasets
+
+# 5. (Optional) For Kaggle kernel deployment
 pip install kaggle
 ```
 
@@ -458,7 +461,7 @@ pip install kaggle
 ### Run the Full Pipeline
 
 ```bash
-# Stage 1 — Segmentation
+# Stage 1 — Segmentation (set DENTAL_ROBOTICS_DATA or place under Stage1_Segmentation/data)
 python Stage1_Segmentation/Code_Files/preprocess_data.py
 python Stage1_Segmentation/Code_Files/train_segmentation.py
 
@@ -466,18 +469,25 @@ python Stage1_Segmentation/Code_Files/train_segmentation.py
 python Stage2_Transformer/Code_Files/generate_fem_dataset.py
 python Stage2_Transformer/Code_Files/train_transformer.py
 
-# Stage 3 — Decision Network Optimisation
-python Stage3_DecisionNetwork/Code_Files/decision_network.py
+# Stage 3 — Decision Network Optimisation & HDF5/MAT Handoff
+python Stage3_DecisionNetwork/Code_Files/run_optimization.py
+python Stage3_DecisionNetwork/Code_Files/plot_optimization_results.py
 python Stage3_DecisionNetwork/Code_Files/export_to_matlab.py
 
-# Stage 4 — Robotic Milling (MATLAB)
-# Open MATLAB and run:
+# Stage 4 — Robotic Milling & Reliability Dashboards (MATLAB)
+# Open MATLAB in Stage4_Robotics/ and run:
 #   >> run_milling_optimization
+#   >> analyze_zirconia_reliability
+#   >> master_addon_visualizer
+#   >> novel_addon_visualizations
 
-# Stage 5 — 3D Printing
+# Stage 5 — Additive 3D Printing & Kinematic Simulation
 python Stage5_3D_Printing/generate_gcode_models.py
 python Stage5_3D_Printing/rl_toolpath_generator.py
 python Stage5_3D_Printing/kinematic_simulation.py
+
+# Extra — Export PyTorch Models to ONNX
+python Extra/export_models.py
 ```
 
 ### Kaggle Cloud Training
@@ -527,25 +537,30 @@ AI-Driven-Dental-Zirconia-Crown-Manufacturing/
 │   └── Outputs/                        # Decision network results (JSON)
 │
 ├── Stage4_Robotics/
-│   ├── run_milling_optimization.m      # Main MATLAB entry point
-│   ├── analyze_zirconia_reliability.m  # Weibull reliability analysis
-│   ├── master_addon_visualizer.m       # Advanced visualisation dashboard
-│   ├── novel_addon_visualizations.m    # Research visualisations
-│   ├── *.png                           # Output plots
-│   └── *.gcode                         # Generated milling G-code
+│   ├── run_milling_optimization.m      # Main MATLAB entry point (fmincon + 6-DOF IK)
+│   ├── analyze_zirconia_reliability.m  # 2,000-sim Weibull & Paris Law analysis
+│   ├── master_addon_visualizer.m       # Clinical dashboards DB1–DB6 generator
+│   ├── novel_addon_visualizations.m    # K-Means, PCA, t-SNE & 3D landscape plots
+│   ├── DB1_Explainability.png … DB6_GenerativeWorkflow.png
+│   ├── optimization_values.json        # Exported Stage 3 telemetry contract
+│   ├── optimized_milling_path.gcode    # Generated 6-axis CNC spiral G-code
+│   └── *.png                           # Nesting, manipulability & reliability plots
 │
 ├── Stage5_3D_Printing/
-│   ├── generate_gcode_models.py        # Patient-specific G-code models
-│   ├── rl_toolpath_generator.py        # RL agent (PPO) for toolpath
-│   ├── kinematic_simulation.py         # Firmware-aware kinematic sim
-│   └── *.gcode                         # Generated G-code files
+│   ├── generate_gcode_models.py        # RepRap anatomical & implant G-code compiler
+│   ├── rl_toolpath_generator.py        # RL agent (PPO surrogate) thermal path solver
+│   ├── kinematic_simulation.py         # Acceleration/jerk trapezoidal velocity sim
+│   ├── sinp_nonplanar_stress_aligned.gcode
+│   ├── bioprinted_tissue_scaffold.gcode
+│   └── *.gcode                         # Adaptive, AI-optimised & RL toolpath files
 │
 ├── Extra/
-│   ├── export_models.py                # ONNX model export utility
-│   └── export_transformer.py           # Transformer export utility
+│   ├── export_models.py                # Dual UNet + Transformer ONNX exporter
+│   └── export_transformer.py           # Transformer ONNX exporter (opset 14)
 │
 ├── CONTRIBUTING.md
 ├── LICENSE
+├── requirements.txt
 └── README.md
 ```
 

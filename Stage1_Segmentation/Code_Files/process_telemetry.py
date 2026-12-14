@@ -71,8 +71,10 @@ def process_biochemical_telemetry():
     return ph_stats
 
 def main():
-    biomech_dir = "/Users/saranboddu/Downloads/Maths_Dataset_Sem_5/Dental_Robotics_Datasets/Biomechanical_Telemetry/Calibration Data"
-    out_path = "/Users/saranboddu/Desktop/Amrita/Year_3/maths/Project/Stage1_Segmentation/telemetry_stats.json"
+    stage_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+    data_root = os.environ.get("DENTAL_ROBOTICS_DATA", os.path.join(stage_dir, "data"))
+    biomech_dir = os.path.join(data_root, "Biomechanical_Telemetry", "Calibration Data")
+    out_path = os.path.join(stage_dir, "telemetry_stats.json")
     
     force_stats = process_biomechanical_telemetry(biomech_dir)
     ph_stats = process_biochemical_telemetry()

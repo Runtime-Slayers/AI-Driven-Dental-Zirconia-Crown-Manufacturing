@@ -61,8 +61,10 @@ def preprocess_and_save(image_dir, mask_dir, output_numpy_dir):
     print("Preprocessing completed!")
 
 if __name__ == "__main__":
-    image_dir = "/Users/saranboddu/Downloads/Maths_Dataset_Sem_5/Dental_Robotics_Datasets/Volumetric_Anatomy/extracted_tooth_data/labeled/images"
-    mask_dir = "/Users/saranboddu/Downloads/Maths_Dataset_Sem_5/Dental_Robotics_Datasets/Volumetric_Anatomy/extracted_tooth_data/labeled/masks"
-    output_numpy_dir = "/Users/saranboddu/Desktop/Amrita/Year_3/maths/Project/Stage1_Segmentation/preprocessed"
-    
+    stage_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+    data_root = os.environ.get("DENTAL_ROBOTICS_DATA", os.path.join(stage_dir, "data"))
+    image_dir = os.path.join(data_root, "Volumetric_Anatomy", "extracted_tooth_data", "labeled", "images")
+    mask_dir = os.path.join(data_root, "Volumetric_Anatomy", "extracted_tooth_data", "labeled", "masks")
+    output_numpy_dir = os.path.join(stage_dir, "preprocessed")
+
     preprocess_and_save(image_dir, mask_dir, output_numpy_dir)

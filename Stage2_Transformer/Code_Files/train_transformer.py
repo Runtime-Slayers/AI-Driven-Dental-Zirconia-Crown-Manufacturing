@@ -156,9 +156,10 @@ def train_transformer(dataset_dir, model_save_path, epochs=30, batch_size=8):
             print("Saved best transformer weights.")
 
 if __name__ == "__main__":
+    stage_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
     # Local path for generating/training
-    dataset_dir = "/Users/saranboddu/Desktop/Amrita/Year_3/maths/Project/Stage2_Transformer/fem_dataset"
-    model_save_path = "/Users/saranboddu/Desktop/Amrita/Year_3/maths/Project/Stage2_Transformer/transformer_stress.pth"
+    dataset_dir = os.path.join(stage_dir, "fem_dataset")
+    model_save_path = os.path.join(stage_dir, "transformer_stress.pth")
     
     # If running on Kaggle, paths adjust automatically
     if os.path.exists("/kaggle/input/biomechanical-fem-dataset"):

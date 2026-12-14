@@ -4,7 +4,10 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 def generate_optimization_plots():
-    report_path = "/Users/saranboddu/Desktop/Amrita/Year_3/maths/Project/Stage3_DecisionNetwork/optimization_report.json"
+    stage_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+    report_path = os.path.join(stage_dir, "Outputs", "optimization_report.json")
+    if not os.path.exists(report_path):
+        report_path = os.path.join(stage_dir, "optimization_report.json")
     if not os.path.exists(report_path):
         print(f"Report not found at {report_path}")
         return
@@ -57,7 +60,8 @@ def generate_optimization_plots():
     plt.grid(True, linestyle='--', alpha=0.5)
     
     plt.tight_layout()
-    plot_path = "/Users/saranboddu/Desktop/Amrita/Year_3/maths/Project/Stage3_DecisionNetwork/ablation_regret_plot.png"
+    plot_path = os.path.join(stage_dir, "Image_Outputs", "ablation_regret_plot.png")
+    os.makedirs(os.path.dirname(plot_path), exist_ok=True)
     plt.savefig(plot_path, dpi=300)
     print(f"Ablation regret plot successfully saved to {plot_path}")
 

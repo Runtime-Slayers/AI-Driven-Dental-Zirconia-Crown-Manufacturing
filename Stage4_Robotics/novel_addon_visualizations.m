@@ -6,8 +6,11 @@ function novel_addon_visualizations()
     fprintf('            Advanced Inference & Visualizations (MATLAB)            \n');
     fprintf('====================================================================\n');
     
-    data_dir = '/Users/saranboddu/Desktop/Amrita/Year_3/maths/Project/Stage4_Robotics';
+    data_dir = fileparts(mfilename('fullpath'));
     dn_file = fullfile(data_dir, 'decision_network_results.json');
+    if ~exist(dn_file, 'file')
+        dn_file = fullfile(data_dir, '..', 'Stage3_DecisionNetwork', 'Outputs', 'decision_network_results.json');
+    end
     
     if ~exist(dn_file, 'file')
         error('Decision network results file not found at: %s', dn_file);

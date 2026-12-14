@@ -4,17 +4,18 @@ import json
 from decision_network import ZirconiaDecisionNetwork
 
 def run_pipeline_optimization():
-    # Directories
-    dataset_dir = "/Users/saranboddu/Desktop/Amrita/Year_3/maths/Project/Stage2_Transformer/fem_dataset"
-    out_dir = "/Users/saranboddu/Desktop/Amrita/Year_3/maths/Project/Stage3_DecisionNetwork"
+    # Resolve paths relative to repository root
+    repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+    dataset_dir = os.path.join(repo_root, "Stage2_Transformer", "fem_dataset")
+    out_dir = os.path.join(repo_root, "Stage3_DecisionNetwork")
     os.makedirs(out_dir, exist_ok=True)
     
-    # Check if dataset exists locally (otherwise we'll generate a dummy set for testing)
+    # Check if dataset exists locally (otherwise we'll generate a temporary set for testing)
     patient_files = sorted(glob_glob(os.path.join(dataset_dir, "patient_*.npz")))
     if len(patient_files) == 0:
         print("FEM dataset not found locally. Generating a temporary mock set for verification...")
         from sys import path
-        path.append("/Users/saranboddu/Desktop/Amrita/Year_3/maths/Project/Stage2_Transformer")
+        path.append(os.path.join(repo_root, "Stage2_Transformer", "Code_Files"))
         from generate_fem_dataset import generate_dataset
         generate_dataset(num_patients=200)
         patient_files = sorted(glob_glob(os.path.join(dataset_dir, "patient_*.npz")))
@@ -133,7 +134,7 @@ def run_pipeline_optimization():
         "patients": results
     }
     
-    report_path = os.path.join(out_dir, "Extra", "optimization_report.json")
+    report_path = os.path.join(out_dir, "Outputs", "optimization_report.json")
     os.makedirs(os.path.dirname(report_path), exist_ok=True)
     with open(report_path, "w") as f:
         json.dump(report, f, indent=4)

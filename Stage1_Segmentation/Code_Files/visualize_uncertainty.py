@@ -73,9 +73,10 @@ def generate_visualization(sample_path, uncertainty_path, save_plot_path):
     print(f"Conformal prediction visualization saved successfully to {save_plot_path}")
 
 if __name__ == "__main__":
-    preprocessed_dir = "/Users/saranboddu/Desktop/Amrita/Year_3/maths/Project/Stage1_Segmentation/preprocessed"
-    uncertainty_path = "/Users/saranboddu/Desktop/Amrita/Year_3/maths/Project/Stage1_Segmentation/mc_uncertainty_sample.npz"
-    save_plot_path = "/Users/saranboddu/Desktop/Amrita/Year_3/maths/Project/Stage1_Segmentation/uncertainty_visualization.png"
+    stage_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+    preprocessed_dir = os.path.join(stage_dir, "preprocessed")
+    uncertainty_path = os.path.join(stage_dir, "mc_uncertainty_sample.npz")
+    save_plot_path = os.path.join(stage_dir, "uncertainty_visualization.png")
     
     first_sample = sorted(glob.glob(os.path.join(preprocessed_dir, "*.npz")))[0]
     generate_visualization(first_sample, uncertainty_path, save_plot_path)
