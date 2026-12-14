@@ -48,6 +48,16 @@ This repository implements a **five-stage, multi-language AI pipeline** for manu
 | **CSV** | FEM mesh data, patient stress fields, force telemetry |
 | **HDF5/MAT** | Cross-platform data exchange between Python ↔ MATLAB |
 
+### Stage Technical Guides (PDF)
+
+| Stage | Detailed Documentation |
+|-------|------------------------|
+| **Stage 1 — CBCT Segmentation** | [Stage1_Segmentation_Technical_Guide.pdf](Stage1_Segmentation/Stage1_Segmentation_Technical_Guide.pdf) |
+| **Stage 2 — Graph Transformer FEM** | [Stage2_Graph_Transformer_FEM_Guide.pdf](Stage2_Transformer/Stage2_Graph_Transformer_FEM_Guide.pdf) |
+| **Stage 3 — Bayesian Decision Network** | [Stage3_Bayesian_Decision_Network_Guide.pdf](Stage3_DecisionNetwork/Stage3_Bayesian_Decision_Network_Guide.pdf) |
+| **Stage 4 — Robotic Milling & Reliability** | [Stage4_Robotic_Milling_and_Reliability_Guide.pdf](Stage4_Robotics/Stage4_Robotic_Milling_and_Reliability_Guide.pdf) |
+| **Stage 5 — Additive & RL 3D Printing** | [Stage5_Additive_RL_3D_Printing_Guide.pdf](Stage5_3D_Printing/Stage5_Additive_RL_3D_Printing_Guide.pdf) |
+
 ---
 
 ## Workflow
@@ -507,6 +517,7 @@ kaggle kernels push
 AI-Driven-Dental-Zirconia-Crown-Manufacturing/
 │
 ├── Stage1_Segmentation/
+│   ├── Stage1_Segmentation_Technical_Guide.pdf
 │   ├── Code_Files/
 │   │   ├── model.py                    # 3D Attention U-Net architecture
 │   │   ├── train_segmentation.py       # Training loop + MC Dropout inference
@@ -518,6 +529,7 @@ AI-Driven-Dental-Zirconia-Crown-Manufacturing/
 │   └── extract_datasets.py            # Dataset extraction utility
 │
 ├── Stage2_Transformer/
+│   ├── Stage2_Graph_Transformer_FEM_Guide.pdf
 │   ├── Code_Files/
 │   │   ├── model.py                    # Twin-Reservoir Bi-Transformer
 │   │   ├── train_transformer.py        # Training loop (MSE + physics loss)
@@ -527,6 +539,7 @@ AI-Driven-Dental-Zirconia-Crown-Manufacturing/
 │   └── kaggle_kernel/                  # Kaggle deployment kernel
 │
 ├── Stage3_DecisionNetwork/
+│   ├── Stage3_Bayesian_Decision_Network_Guide.pdf
 │   ├── Code_Files/
 │   │   ├── decision_network.py         # Bayesian network + VE solver
 │   │   ├── run_optimization.py         # Batch optimisation runner
@@ -537,6 +550,7 @@ AI-Driven-Dental-Zirconia-Crown-Manufacturing/
 │   └── Outputs/                        # Decision network results (JSON)
 │
 ├── Stage4_Robotics/
+│   ├── Stage4_Robotic_Milling_and_Reliability_Guide.pdf
 │   ├── run_milling_optimization.m      # Main MATLAB entry point (fmincon + 6-DOF IK)
 │   ├── analyze_zirconia_reliability.m  # 2,000-sim Weibull & Paris Law analysis
 │   ├── master_addon_visualizer.m       # Clinical dashboards DB1–DB6 generator
@@ -547,6 +561,7 @@ AI-Driven-Dental-Zirconia-Crown-Manufacturing/
 │   └── *.png                           # Nesting, manipulability & reliability plots
 │
 ├── Stage5_3D_Printing/
+│   ├── Stage5_Additive_RL_3D_Printing_Guide.pdf
 │   ├── generate_gcode_models.py        # RepRap anatomical & implant G-code compiler
 │   ├── rl_toolpath_generator.py        # RL agent (PPO surrogate) thermal path solver
 │   ├── kinematic_simulation.py         # Acceleration/jerk trapezoidal velocity sim
