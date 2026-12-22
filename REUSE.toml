@@ -1,0 +1,10 @@
+version = 1
+SPDX-PackageName = "AI-Driven-Dental-Zirconia-Crown-Manufacturing"
+SPDX-PackageSupplier = "Runtime-Slayers (https://github.com/Runtime-Slayers/AI-Driven-Dental-Zirconia-Crown-Manufacturing)"
+SPDX-PackageDownloadLocation = "https://github.com/Runtime-Slayers/AI-Driven-Dental-Zirconia-Crown-Manufacturing"
+
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Boddu Saran / Runtime-Slayers"
+SPDX-License-Identifier = "MIT"
